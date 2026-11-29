@@ -20,7 +20,7 @@
         text: 'discord.com'
       },
       {
-        href: `https://listenbrainz.org/user/${encodeURIComponent(data.listenBrainzUser)}`,
+        href: 'https://listenbrainz.org/user/bddvlpr',
         text: 'listenbrainz.org'
       },
       {
@@ -84,7 +84,7 @@
 {/await}
 <br />
 
-{#await data.trackstop}
+{#await data.tracksTop}
   <TtyStatus status="PROG">Loading top tracks...</TtyStatus>
 {:then tracks}
   <TtyStatus status="OK">Top tracks [week] ({tracks.length})</TtyStatus>
@@ -98,7 +98,7 @@
 {/await}
 <br />
 
-{#await data.tracksrecent}
+{#await data.tracksRecent}
   <TtyStatus status="PROG">Loading recent tracks...</TtyStatus>
 {:then tracks}
   <TtyStatus status="OK">Recent tracks ({tracks.length})</TtyStatus>

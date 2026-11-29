@@ -7,10 +7,9 @@ import type { PageServerLoad } from './$types';
 
 export const load = (async () => {
   return {
-    listenBrainzUser: LISTENBRAINZ_USER,
     orgs: getGitHubOrgs(GITHUB_USER),
     repos: getGitHubRepos(GITHUB_USER),
-    tracksrecent: getListenBrainzRecentTracks(LISTENBRAINZ_USER),
-    trackstop: getListenBrainzTopTracks(LISTENBRAINZ_USER)
+    tracksRecent: getListenBrainzRecentTracks(LISTENBRAINZ_USER),
+    tracksTop: getListenBrainzTopTracks(LISTENBRAINZ_USER)
   };
 }) satisfies PageServerLoad;
