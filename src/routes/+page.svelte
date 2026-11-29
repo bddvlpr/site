@@ -1,32 +1,34 @@
 <script lang="ts">
-  import TtyLine from '$lib/components/effects/tty-line.svelte';
-  import TtyStatus from '$lib/components/effects/tty-status.svelte';
-  import Link from '$lib/components/navigation/link.svelte';
-
-  const links = [
-    {
-      href: 'mailto:contact@bddvlpr.com',
-      text: 'e-mail'
-    },
-    {
-      href: 'https://github.com/bddvlpr',
-      text: 'github.com'
-    },
-    {
-      href: 'https://discord.com/users/932859041368125532',
-      text: 'discord.com'
-    },
-    {
-      href: 'https://last.fm/user/bddvlpr',
-      text: 'last.fm'
-    },
-    {
-      href: 'https://steamcommunity.com/id/gpgkey',
-      text: 'steamcommunity.com'
-    }
-  ].sort((a, b) => a.text.localeCompare(b.text));
+  import TtyLine from '#lib/components/effects/tty-line.svelte';
+  import TtyStatus from '#lib/components/effects/tty-status.svelte';
+  import Link from '#lib/components/navigation/link.svelte';
 
   const { data } = $props();
+
+  const links = $derived(
+    [
+      {
+        href: 'mailto:contact@bddvlpr.com',
+        text: 'e-mail'
+      },
+      {
+        href: 'https://github.com/bddvlpr',
+        text: 'github.com'
+      },
+      {
+        href: 'https://discord.com/users/932859041368125532',
+        text: 'discord.com'
+      },
+      {
+        href: `https://listenbrainz.org/user/${encodeURIComponent(data.listenBrainzUser)}`,
+        text: 'listenbrainz.org'
+      },
+      {
+        href: 'https://steamcommunity.com/id/gpgkey',
+        text: 'steamcommunity.com'
+      }
+    ].sort((a, b) => a.text.localeCompare(b.text))
+  );
 </script>
 
 <svelte:head>
@@ -36,10 +38,10 @@
 
 <TtyStatus status="OK">Portfolio</TtyStatus>
 <TtyLine>
-  Hi, I'm bddvlpr, a full-stack developer, devops engineer and 3D developer from Belgium with a passion for
-  high-availability architectures, Nix and cryptography. When I'm not writing code, you'll likely
-  find me exploring Virtual Reality, tinkering with electronics and HAM radios. You can find my
-  projects and organisations below along with ways to contact me.
+  Hi, I'm bddvlpr, a full-stack developer, devops engineer and 3D developer from Belgium with a
+  passion for high-availability architectures, Nix and cryptography. When I'm not writing code,
+  you'll likely find me exploring Virtual Reality, tinkering with electronics and HAM radios. You
+  can find my projects and organisations below along with ways to contact me.
 </TtyLine>
 <br />
 
@@ -85,10 +87,10 @@
 {#await data.trackstop}
   <TtyStatus status="PROG">Loading top tracks...</TtyStatus>
 {:then tracks}
-  <TtyStatus status="OK">Top tracks [7d] ({tracks.length})</TtyStatus>
+  <TtyStatus status="OK">Top tracks [week] ({tracks.length})</TtyStatus>
   {#each tracks as { artist, name, url }}
     <TtyLine>
-      - <Link external href={url}>{name}</Link> by {artist.name}
+      - <Link external href={url}>{name}</Link> by {artist}
     </TtyLine>
   {/each}
 {:catch}
@@ -102,7 +104,7 @@
   <TtyStatus status="OK">Recent tracks ({tracks.length})</TtyStatus>
   {#each tracks as { artist, name, url }}
     <TtyLine>
-      - <Link external href={url}>{name}</Link> by {artist['#text']}
+      - <Link external href={url}>{name}</Link> by {artist}
     </TtyLine>
   {/each}
 {:catch}

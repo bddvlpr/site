@@ -1,14 +1,16 @@
-import { GITHUB_USER, LASTFM_USER } from '$env/static/private';
-import { getGitHubOrgs, getGitHubRepos } from '$lib/api/github';
-import { getLastFmRecentTracks, getLastFmTopTracks } from '$lib/api/lastfm';
+import { GITHUB_USER, LISTENBRAINZ_USER } from '$app/env/private';
+
+import { getGitHubOrgs, getGitHubRepos } from '#lib/api/github.ts';
+import { getListenBrainzRecentTracks, getListenBrainzTopTracks } from '#lib/api/listenbrainz.ts';
 
 import type { PageServerLoad } from './$types';
 
 export const load = (async () => {
   return {
+    listenBrainzUser: LISTENBRAINZ_USER,
     orgs: getGitHubOrgs(GITHUB_USER),
     repos: getGitHubRepos(GITHUB_USER),
-    tracksrecent: getLastFmRecentTracks(LASTFM_USER),
-    trackstop: getLastFmTopTracks(LASTFM_USER)
+    tracksrecent: getListenBrainzRecentTracks(LISTENBRAINZ_USER),
+    trackstop: getListenBrainzTopTracks(LISTENBRAINZ_USER)
   };
 }) satisfies PageServerLoad;

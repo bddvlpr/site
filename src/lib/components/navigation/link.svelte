@@ -7,11 +7,11 @@
     external = false,
     href,
     ...restProps
-  }: {
+  }: HTMLAttributes<HTMLAnchorElement> & {
     children: Snippet;
     external?: boolean;
     href: string;
-  } & HTMLAttributes<HTMLAnchorElement> = $props();
+  } = $props();
 </script>
 
 <a

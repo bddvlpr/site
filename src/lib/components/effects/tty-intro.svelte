@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Line } from '$lib/tty';
+  import type { Line } from '#lib/tty.ts';
 
   import lines from './tty-intro.json';
   import TtyLine from './tty-line.svelte';

@@ -1,9 +1,9 @@
 <script lang="ts">
-  import TtyEffect from '$lib/components/effects/tty-effect.svelte';
-  import TtyIntro from '$lib/components/effects/tty-intro.svelte';
-  import Navbar from '$lib/components/navigation/navbar.svelte';
+  import TtyEffect from '#lib/components/effects/tty-effect.svelte';
+  import TtyIntro from '#lib/components/effects/tty-intro.svelte';
+  import Navbar from '#lib/components/navigation/navbar.svelte';
 
-  import '../app.pcss';
+  import '../app.css';
 
   const { children } = $props();
 

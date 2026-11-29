@@ -1,6 +1,7 @@
 <script lang="ts">
-  import type { Status } from '$lib/tty';
   import type { Snippet } from 'svelte';
+
+  import type { Status } from '#lib/tty.ts';
 
   import TtyLine from './tty-line.svelte';
 

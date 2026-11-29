@@ -1,8 +1,12 @@
 @import url('https://fonts.cdnfonts.com/css/perfect-dos-vga-437');
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@config '../tailwind.config.cjs';
+
+@utility container {
+  margin-inline: auto;
+}
 
 html,
 body {

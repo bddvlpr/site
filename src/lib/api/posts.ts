@@ -34,7 +34,7 @@ export const getPosts = async (
   return limit ? posts.slice(offset ?? 0, offset ? offset + limit : limit) : posts;
 };
 
-export const getPost = async (slug: string): Promise<Post | null> => {
+export const getPost = async (slug: string): Promise<null | Post> => {
   const post = await import(`../../posts/${slug}.svx`).catch(() => null);
   if (!post) return null;
 
