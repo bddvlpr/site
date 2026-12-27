@@ -39,7 +39,7 @@
 <TtyStatus status="OK">Portfolio</TtyStatus>
 <TtyLine>
   Hi, I'm bddvlpr, a full-stack developer, devops engineer and 3D developer from Belgium with a
-  passion for high-availability architectures, Nix and cryptography. When I'm not writing code,
+  passion for high-availability architectures, Nix and high altitude balloons. When I'm not writing code,
   you'll likely find me exploring Virtual Reality, tinkering with electronics and HAM radios. You
   can find my projects and organisations below along with ways to contact me.
 </TtyLine>
